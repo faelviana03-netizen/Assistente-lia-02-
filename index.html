@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIA - Assistente Pessoal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Definindo a cor principal roxa e a fonte Inter */
+        :root {
+            --lia-purple-dark: #3a0658; /* Roxo Escuro */
+            --lia-purple-primary: #6A0DAD; /* Roxo Médio/Lilás Principal */
+            --lia-purple-light: #9370DB; /* Roxo Claro */
+            --lia-text-light: #E6E6FA; /* Lavanda */
+        }
+        body {
+            background-color: #1f2937; /* Fundo escuro para a área externa */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .phone-frame {
+            width: 100%;
+            max-width: 380px; /* Largura de um celular padrão */
+            height: 800px; /* Altura de um celular padrão */
+            border: 12px solid #000;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            background-color: var(--lia-purple-dark);
+            position: relative;
+        }
+        .app-screen {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, var(--lia-purple-dark) 0%, #1e1e2d 100%);
+        }
+        .feature-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .lia-response-area {
+            min-height: 120px;
+            overflow-y: auto;
+        }
+        /* Custom SVG for Lia's Icon - A friendly AI representation */
+        .lia-icon-svg {
+            width: 100px;
+            height: 100px;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .page-view {
+            padding-bottom: 2rem; /* Espaço para não cobrir o console */
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="app-screen">
+        <!-- HEADER (App Name) -->
+        <header id="app-header" class="p-5 text-center bg-black/30 shadow-lg flex items-center justify-center relative">
+            <!-- BOTÃO CORRIGIDO: Chama showMenu() -->
+            <button id="back-button" onclick="showMenu()" class="absolute left-4 text-white text-3xl hidden transition-opacity opacity-0">&larr;</button>
+            <div id="header-title-container" class="flex flex-col items-center">
+                <h1 class="text-3xl font-extrabold tracking-wider text-white">LIA - Assistente Pessoal</h1>
+                <p class="text-sm text-gray-400 mt-1">Seu controle, sua segurança.</p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT (Navigation Area) -->
+        <main class="flex-grow p-5 overflow-y-auto">
+            
+            <!-- 1. MAIN MENU (FEATURE GRID) -->
+            <div id="main-menu" class="page-view">
+                <!-- Lia's Profile Section -->
+                <div class="flex flex-col items-center mb-6 pt-2">
+                    <div class="w-32 h-32 rounded-full border-4 border-white/50 bg-white p-1 shadow-2xl">
+                        <!-- Placeholder for Lia's Photo (SVG Icon) -->
+                        <svg class="lia-icon-svg text-gray-900" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                            <path d="M9 10a.01 1 0 0 0 1 0" />
+                            <path d="M15 10a.01 0 0 0 1 0" />
+                            <path d="M9 15c.667 .667 1.333 1 2 1h2c.667 0 1.333 -.333 2 -1" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold mt-3 text-white">Olá, como posso ajudar?</h2>
+                </div>
+                
+                <!-- FEATURE GRID -->
+                <div class="feature-grid grid gap-4">
+                    
+                    <!-- Coluna 1 -->
+                    <button onclick="navigateTo('transfer-page', 'Transferências')" class="bg-violet-600 hover:bg-violet-700 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">💸</span>
+                        <span class="font-semibold text-lg">Transferências & Pagamentos</span>
+                    </button>
+
+                    <button onclick="navigateTo('reminders-page', 'Lembretes')" class="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">💊</span>
+                        <span class="font-semibold text-lg">Lembretes (Compromissos & Remédios)</span>
+                    </button>
+
+                    <!-- Coluna 2 -->
+                    <button onclick="navigateTo('default-page', 'Rastreamento GPS')" class="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">📍</span>
+                        <span class="font-semibold text-lg">Rastreamento por GPS</span>
+                    </button>
+
+                    <button onclick="navigateTo('default-page', 'Carregamento Solar')" class="bg-yellow-600 hover:bg-yellow-700 text-gray-900 p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">☀️</span>
+                        <span class="font-semibold text-lg">Carregamento Solar (Status)</span>
+                    </button>
+
+                    <!-- Coluna 3 -->
+                    <button onclick="navigateTo('default-page', 'Comandos de Emergência')" class="bg-red-700 hover:bg-red-800 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">🚨</span>
+                        <span class="font-semibold text-lg">Comandos de Emergência</span>
+                    </button>
+                    
+                    <button onclick="navigateTo('default-page', 'Controle Familiar')" class="bg-pink-600 hover:bg-pink-700 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">👨‍👩‍👧‍👦</span>
+                        <span class="font-semibold text-lg">Contatos de Controle Familiar</span>
+                    </button>
+
+                    <!-- Coluna 4 -->
+                    <button onclick="navigateTo('default-page', 'Contatos de Emergência')" class="bg-teal-600 hover:bg-teal-700 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">📞</span>
+                        <span class="font-semibold text-lg">Contatos de Emergência (Rápido)</span>
+                    </button>
+
+                    <button onclick="navigateTo('default-page', 'Gravação de Voz')" class="bg-gray-600 hover:bg-gray-700 text-white p-4 rounded-xl shadow-lg transition transform hover:scale-[1.03] active:scale-95 text-left flex flex-col justify-between h-32">
+                        <span class="text-3xl mb-2">🎤</span>
+                        <span class="font-semibold text-lg">Gravação de Voz</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- 2. TRANSFERENCIAS & PAGAMENTOS PAGE (Hidden) -->
+            <div id="transfer-page" class="page-view hidden">
+                <h2 class="text-3xl font-bold text-white mb-6">💸 Transferir Dinheiro</h2>
+                <div class="space-y-4">
+                    <input type="text" placeholder="Valor (Ex: R$ 50,00)" class="w-full p-3 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-violet-500 border-none">
+                    <input type="text" placeholder="Destinatário (Nome ou Chave Pix)" class="w-full p-3 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-violet-500 border-none">
+                    <select class="w-full p-3 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-violet-500 border-none appearance-none">
+                        <option value="">Escolha a Conta</option>
+                        <option value="conta1">Conta Corrente (****1234)</option>
+                        <option value="conta2">Conta Poupança (****5678)</option>
+                    </select>
+                    <button onclick="simulatedAction('Transferência de R$ 50,00 para João')" class="w-full p-4 bg-violet-500 hover:bg-violet-600 text-white font-bold rounded-xl shadow-md transition">Confirmar Transferência</button>
+                    <p class="text-sm text-gray-400 mt-4">Transfira de forma segura e rápida.</p>
+                </div>
+            </div>
+
+            <!-- 3. LEMBRETES PAGE (Hidden) -->
+            <div id="reminders-page" class="page-view hidden">
+                <h2 class="text-3xl font-bold text-white mb-6">💊 Lembretes</h2>
+                
+                <div class="space-y-4">
+                    <input type="text" placeholder="O que lembrar? (Ex: Tomar Remédio)" class="w-full p-3 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-purple-500 border-none">
+                    <input type="datetime-local" class="w-full p-3 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-purple-500 border-none">
+                    
+                    <div class="flex items-center justify-between bg-gray-700 p-3 rounded-lg">
+                        <span class="text-white">Repetir Diariamente</span>
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-purple-600 rounded">
+                    </div>
+
+                    <button onclick="simulatedAction('Lembrete de Remédio configurado para amanhã')" class="w-full p-4 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded-xl shadow-md transition">Adicionar Lembrete</button>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-white mb-3">Lembretes Ativos</h3>
+                    <ul class="space-y-2 text-gray-200">
+                        <li class="p-3 bg-gray-700 rounded-lg flex justify-between items-center">Reunião de Estudos <span class="text-sm text-purple-300">Hoje, 16:00</span></li>
+                        <li class="p-3 bg-gray-700 rounded-lg flex justify-between items-center">Tomar Vitamina <span class="text-sm text-purple-300">Diariamente, 08:00</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4. DEFAULT PAGE (Hidden - Para as demais funcionalidades) -->
+            <div id="default-page" class="page-view hidden flex flex-col items-center justify-center text-center h-full">
+                <span class="text-6xl mb-4">🚧</span>
+                <h2 id="default-title" class="text-2xl font-bold text-white mb-2"></h2>
+                <p class="text-lg text-gray-400">Esta funcionalidade está em fase de construção para interação direta.</p>
+                <p class="text-sm text-purple-400 mt-4">Você ainda pode pedir para a Lia te ajudar com isso, voltando ao menu!</p>
+            </div>
+
+        </main>
+
+        <!-- LIA CONSOLE/RESPONSE AREA -->
+        <section class="bg-gray-800 p-3 mt-4 lia-response-area border-t-4 border-purple-500">
+            <div class="flex items-center mb-1">
+                <span class="font-bold text-lg text-purple-400">LIA Console:</span>
+                <span class="ml-2 text-sm text-gray-400">(Assistência de IA)</span>
+            </div>
+            <p id="lia-response" class="text-gray-200 text-sm italic">"Clique em uma função para navegar ou peça minha ajuda!"</p>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    // Referências de elementos
+    const responseElement = document.getElementById('lia-response');
+    const backButton = document.getElementById('back-button');
+    const headerTitleContainer = document.getElementById('header-title-container');
+    const defaultTitleElement = document.getElementById('default-title');
+
+    /**
+     * Função para atualizar o console da Lia
+     * @param {string} message - A mensagem para a Lia exibir.
+     * @param {string} [tone="LIA"] - O tom da mensagem (LIA para assistente, AÇÃO para sistema).
+     */
+    function updateLiaConsole(message, tone = "LIA") {
+        const color = tone === "LIA" ? "text-purple-300" : "text-yellow-300";
+        responseElement.innerHTML = `<span class="font-semibold ${color}">${tone}:</span> "${message}"`;
+        
+        // Rolagem automática para o final da área de console
+        const consoleArea = document.querySelector('.lia-response-area');
+        consoleArea.scrollTop = consoleArea.scrollHeight;
+    }
+
+    /**
+     * Simula a execução de uma ação após o preenchimento de um formulário.
+     * @param {string} actionDescription - Descrição da ação concluída.
+     */
+    function simulatedAction(actionDescription) {
+        updateLiaConsole(`Ação bem-sucedida! ${actionDescription} concluído.`, "AÇÃO");
+    }
+
+    /**
+     * Função wrapper para retornar ao menu principal.
+     */
+    function showMenu() {
+        navigateTo('main-menu');
+    }
+
+
+    /**
+     * Função de navegação que muda a tela principal.
+     * @param {string} pageId - ID da div da página a ser exibida.
+     * @param {string} [pageTitle="Menu Principal"] - Título amigável da página.
+     */
+    function navigateTo(pageId, pageTitle = "Menu Principal") {
+        // 1. Esconde todas as páginas
+        document.querySelectorAll('.page-view').forEach(page => {
+            page.classList.add('hidden');
+        });
+
+        // 2. Exibe a página solicitada
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) {
+            targetPage.classList.remove('hidden');
+        } else {
+            // Se a página não existir, volta para o menu
+            navigateTo('main-menu');
+            updateLiaConsole("Página solicitada não encontrada.", "ERRO");
+            return;
+        }
+
+        // 3. Gerencia o botão de Voltar e Título
+        if (pageId === 'main-menu') {
+            backButton.classList.add('hidden', 'opacity-0');
+            headerTitleContainer.classList.remove('hidden');
+            updateLiaConsole("Bem-vindo de volta ao menu principal!");
+        } else {
+            backButton.classList.remove('hidden');
+            // Animação para mostrar o botão de voltar suavemente
+            setTimeout(() => backButton.classList.remove('opacity-0'), 10); 
+            headerTitleContainer.classList.add('hidden');
+
+            // Atualiza o título da página de desenvolvimento
+            if (pageId === 'default-page') {
+                defaultTitleElement.textContent = pageTitle;
+            }
+
+            updateLiaConsole(`Entrando na tela: ${pageTitle}. Agora você pode interagir diretamente.`, "LIA");
+        }
+    }
+
+    // Inicialização
+    // Garante que o menu principal esteja visível ao carregar
+    window.onload = () => {
+        navigateTo('main-menu');
+    };
+</script>
+
+</body>
+</html>
